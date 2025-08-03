@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Camera and Storage Permissions -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" 
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" 
+        android:maxSdkVersion="32" />
+        
+    <!-- Content Provider Permissions -->
+    <permission
+        android:name="com.smartscanner.permission.READ_SCANS"
+        android:label="Read scan history"
+        android:protectionLevel="normal" />
+    <permission
+        android:name="com.smartscanner.permission.WRITE_SCANS"
+        android:label="Write scan history"
+        android:protectionLevel="signature" />
+
+    <application
+        android:name=".SmartScannerApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SmartScanner"
+        android:localeConfig="@xml/locales_config">
+        <!-- Content Provider -->
+        <provider
+            android:name=".provider.ScanProvider"
+            android:authorities="com.smartscanner.provider"
+            android:exported="true"
+            android:readPermission="com.smartscanner.permission.READ_SCANS"
+            android:writePermission="com.smartscanner.permission.WRITE_SCANS"
+            android:grantUriPermissions="true" />
+            
+        <activity android:name=".ui.HelpActivity" />
+        <activity android:name=".ui.ScanDetailActivity" />
+        <activity android:name=".ui.ScanViewActivity" />
+        <activity android:name=".ui.CategoryManagementActivity" />
+        <activity android:name=".ui.DocumentScannerActivity" />
+        <activity android:name=".ui.HistoryActivity" />
+        <activity 
+            android:name=".ui.BarcodeScannerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SmartScanner.NoActionBar" />
+        <activity 
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

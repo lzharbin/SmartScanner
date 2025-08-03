@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@color/background">
+
+    <TextView
+        android:id="@+id/text_settings_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textStyle="bold"
+        android:textColor="@color/primary"
+        android:layout_gravity="center_horizontal"/>
+
+    <Button
+        android:id="@+id/button_language"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Change Language"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/accent"
+        android:textColor="@android:color/white"/>
+
+    <Button
+        android:id="@+id/button_manage_categories"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/manage_categories"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/accent"
+        android:textColor="@android:color/white"/>
+
+    <Button
+        android:id="@+id/button_about"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="About"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/accent"
+        android:textColor="@android:color/white"/>
+
+</LinearLayout>
